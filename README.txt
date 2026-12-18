@@ -50,9 +50,12 @@ PSV 直连飞书：不用拔卡、不用开 Content Manager、不用电脑中转
 以前装过 iTLS 但不确定装没装整套 → 重新选第一项再装一遍，支持覆盖。
 
 装完一定要验（别跳，30 秒）：
-  用机器自带浏览器打开 https://github.com
-  能正常显示页面 = 生效
+  用机器自带浏览器打开 https://example.com
+  能显示 "Example Domain" 那一页 = TLS 通了，iTLS 生效
   打不开、或报证书/安全错误 = 没装成，回去重装，别继续往下走
+  注：有人拿 github.com 试，这条不稳——github 在国内时通时不通，PSV 自带
+  浏览器又是十年前的，页面重、容易白屏。github 打不开不代表 iTLS 没装好，
+  别拿它当唯一判据。iTLS 装好之后，上传器连飞书是用同一套 TLS，不受影响。
 
 报错对照：
   上传一直失败，日志 ux0:data/snapsync/snapsync.log 里出现 0x80431075
