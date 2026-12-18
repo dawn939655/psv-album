@@ -171,10 +171,10 @@ GitHub（推荐，能拿到最新版）：
   首页 Releases 里能直接下三个安装文件，或者下整包 PSVAlbum-Bundle.zip
 
 打不开 GitHub 就用百度网盘（同一个包，6 个文件，iTLS 的 vpk 也在里面）：
-  链接：https://pan.baidu.com/s/1r8J_LWO-yWKhUDrxS718WQ?pwd=qnm3
-  提取码：qnm3
-  有效期 365 天。文件名叫 PSV相册-安装包-v1.1.zip，
-  网盘里那个不带 v1.1 的旧包别下，是加 iTLS 之前打的。
+  链接：https://pan.baidu.com/s/1z9bMBOPSGgndXAcAcl3uKg?pwd=wnqk
+  提取码：wnqk
+  有效期 365 天。文件名叫 PSV相册-安装包-v1.2.zip，
+  网盘里 v1.1 和更早的旧包别下，那几份的 iTLS 验证句写的还是 github.com。
 
 iTLS-Enso 的官方地址（想自己核对版本用）：
   https://github.com/SKGleba/iTLS-Enso/releases
