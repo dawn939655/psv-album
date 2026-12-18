@@ -7,14 +7,33 @@ PSV 相册 · SnapSync —— 安装说明（纯文本版）
 
 一、装之前先自查（PSV 这头）
 -----------------------------
-这四条缺一条就传不上去，先对一遍：
+这四条缺一条就传不上去，先对一遍。前两条是硬前提，不是"建议"：
 
-1. 已 Enso 固化（开机直接进破解状态）
-2. 装了 iTLS-Enso（PSV 的 SSL 太老，飞书只认 TLS 1.2，不装一定握手失败）
-3. 截图保存在 ux0:picture/SCREENSHOT（机器设置里截图位置选内置存储）
-4. Wi-Fi 能上网
+1. 固件 3.60 或 3.65，并且已经用 Enso 固化（开机直接是破解状态）
+   官方 Enso 只到 3.65。3.67 及以上要先用 modoru 降到 3.65；
+   出厂固件本身就 >= 3.67 的机器降不下去，那就装不了 Enso，这套也就用不了。
+   装了 enso_ex 的也算（它基于 3.65）。
+   怎么确认：设置 → 系统信息里看固件版本；开机不跑 HENkaku 也能装 vpk 就是固化了。
 
-Mac 这头：macOS 12 以上 + 一个飞书账号（要建多维表格）。
+2. 装了 iTLS-Enso 3.2.1 或更新（作者 SKGleba，GitHub 上搜 iTLS-Enso）
+   为什么必须有：PSV 自带的 SSL 太老，飞书只接受 TLS 1.2，缺这个一定握手失败。
+   怎么装：把它的 vpk 拷到卡根目录，VitaShell 里选中按 × 安装 → 打开这个 App →
+           选 "Install the full iTLS package" → 等它跑完 → 重启一次机器。
+           以前装过的跳过；只装过浏览器那半套的不算，要选 full package。
+   怎么验：用机器自带浏览器打开 https://github.com 。能显示页面 = 生效；
+           打不开或报证书错误 = 没装好，别往下走，往下一定失败。
+   报错对照：装了它还是失败，看 ux0:data/snapsync/snapsync.log，
+           出现 0x80431075 就是 TLS 没通，回去重装 iTLS。
+
+3. 截图保存在 ux0:picture/SCREENSHOT（机器设置里截图位置选"内置存储"）
+4. Wi-Fi 能上网（vpk 自己直连飞书，不经过电脑也不经过手机）
+
+另外要装的一个 App（不是插件）：VitaShell。拷 vpk 进卡、改 config.ini 都靠它。
+
+不用装什么（省得乱折腾）：NoNpDrm、reF00D、0syscall6、Download Enabler、
+kubridge、各种加速 DNS —— 这套东西一个都用不上，装多了反而容易起冲突。
+
+Mac 这头：macOS 12 以上 + 一个飞书账号（要建多维表格）。不需要装任何东西。
 
 
 二、下载哪两个文件

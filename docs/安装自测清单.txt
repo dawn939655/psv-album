@@ -8,7 +8,20 @@ PSV 相册 · SnapSync —— 装完先跑这 8 条自测
 顺序为什么是这样
 -----------------
 数据是 PSV → 飞书 → Mac 单向流，所以先验上游：PSV 传得上去，Mac 才拉得到。
-PSV 那条不通，Mac 上怎么弄都是空的。
+PSV 那条不通，Mac 上怎么弄都是空的。第 0 条是上游的上游：机子和插件不合规，
+后面每一步都会白做。
+
+
+第 0 条｜机子上有没有那两样东西（30 秒，先过这条）
+  怎么做   设置 → 系统信息看固件；然后打开机器自带浏览器，输 github.com
+  通过     固件是 3.60 或 3.65，开机不用跑 HENkaku 也能装 vpk（= 已 Enso 固化）；
+           浏览器能把 github.com 打开
+  不对     固件 3.67 以上 → 先用 modoru 降到 3.65（出厂固件本来就 >=3.67 的降不了，
+           这套用不了，别浪费时间）
+           浏览器打不开 github、报证书错误 → iTLS-Enso 没装好。去装它的 vpk，
+           打开后选 "Install the full iTLS package"，跑完重启再试
+  为什么要先测   这两条不过，后面所有步骤都会「看起来正常但一直失败」，
+                 而且报错信息不会告诉你原因
 
 
 第 1 条｜PSV 桌面有没有多出图标
@@ -89,6 +102,15 @@ PSV   ux0:data/snapsync/snapsync.log     用 VitaShell 打开，一行行往上�
 Mac   终端里跑一句看全量输出：
         /usr/bin/python3 "/Applications/PSV相册.app/Contents/Resources/sync.py"
       App 只显示最后一行，终端里能看到前面卡在哪
+
+
+需要的插件一览（别装多）
+-------------------------
+必须  Enso（或 enso_ex）      固化，官方只支持 3.60 / 3.65
+必须  iTLS-Enso 3.2.1+        SKGleba 的 TLS 1.2 补丁，选 full package
+App   VitaShell               拷 vpk、改 config.ini
+不用  NoNpDrm / reF00D / 0syscall6 / Download Enabler / kubridge / 改 DNS
+      —— 这套走的是普通 HTTPS 请求，跟这些都没关系，装了不解决问题还可能冲突
 
 
 这张清单本身测过什么（2026-12-18）
