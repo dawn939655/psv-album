@@ -21,12 +21,16 @@ PSV 那条不通，Mac 上怎么弄都是空的。
 第 2 条｜PSV 屏幕上的数字会不会动（最容易失败的一条）
   怎么做   进 SnapSync 等 10 秒，看「相册已有 / 本次成功 / 本次失败」
   通过     「相册已有」有具体数字（不是 0），或者「本次成功」开始往上跳
-  不对     三个都是 0，进度条一动不动，状态行一直停在「初始化」或「扫描截图」
-           → 99% 是 config.ini 没填全。用 VitaShell 打开 ux0:data/snapsync/config.ini，
-             这四行都不能空：app_id / app_secret / bitable_app / bitable_table
+  不对A    「本次成功」始终 0，「本次失败」一路涨，最后状态行是「完成，有失败待重试」，
+           底下却没有 E 开头的错误码
+           → 这就是 config.ini 四行没填全的典型样子：程序只在日志里记一句，屏幕上不吭声。
+             用 VitaShell 打开 ux0:data/snapsync/config.ini，这四行都不能空：
+               app_id / app_secret / bitable_app / bitable_table
              填完存盘，重开一次 App
-  不对2    状态行是「网络错误」或错误码 E2/E4
+  不对B    状态行是「网络错误」，或底下有 E2 / E4 之类
            → 先看 iTLS-Enso 装没装（没装飞书一律握手失败），再看 Wi-Fi
+  不对C    一直停在「扫描截图」不动
+           → 截图没存在内置存储，把机器设置里的截图位置改成内置存储（ux0:picture/SCREENSHOT）
 
 
 第 3 条｜PSV 传得上去吗（一张就够）
