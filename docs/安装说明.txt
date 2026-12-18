@@ -1,0 +1,67 @@
+PSV 相册 · 分享包说明
+
+三件东西：PSV 端的 vpk、Mac 端的 App、还有两份配置模板。
+
+---
+
+一、先确认对方的机器
+
+- 已 Enso 固化（开机即破解）
+- 装了 iTLS-Enso（PSV 的 SSL 太老，飞书只认 TLS 1.2，缺它一定握手失败）
+- 截图在 `ux0:picture/SCREENSHOT`
+- 能连 Wi-Fi
+- 有飞书账号，能建多维表格
+
+---
+
+二、两种发法，别混
+
+  |  给谁  |  给什么  |  代价  | 
+--- | --- | --- | --- | 
+ 共用一张表  |  几个熟人  |  `SnapSync-上传器（内置表-只给熟人）.vpk` + 表链接  |  所有人的截图混进同一张表  | 
+ 各人各一套  |  公开发布  |  `SnapSync-空白配置版（未上机验证）.vpk` + config 模板  |  对方要自己建飞书应用和表  | 
+
+**注意**：「内置表」那版把 app_id / app_secret 打进了程序里，能跑就能被扒出来，**不要公开发**。
+
+---
+
+三、PSV 端怎么装
+
+1. PSV 用 USB 连电脑（VitaShell 里按 `Select` 开启 USB），把 vpk 拷到卡的最外层
+2. 卡插回机器，进 VitaShell，光标移到 vpk，按 `×` 选 Install
+3. 回桌面，气泡栏最后会多一个 **SnapSync** 图标，点开
+4. 第一次运行会自己写 `ux0:data/snapsync/config.ini`、扫一遍截图目录、只试传最新 3 张验证
+
+（空白配置版还要多做一步：用 VitaShell 编辑 `ux0:data/snapsync/config.ini`，把自己那四个值填进去。）
+
+屏幕上的数字：`相册已有` = 表里已有多少张；`本次成功` / `本次失败` = 这一轮的结果；`第 x/y 张` = 正在处理第几张。
+
+---
+
+四、Mac 端怎么装
+
+1. 解压 `PSV相册-Mac版.zip`，把 `PSV相册.app` 拖进「应用程序」
+2. 没签名，第一次会提示「无法验证开发者」：**右键 → 打开 → 仍要打开**
+   （或在终端执行：`xattr -dr com.apple.quarantine /Applications/PSV相册.app`）
+3. 把 `config模板/config.json` 填好四个值，放进
+   `PSV相册.app/Contents/Resources/config.json`
+4. 打开 App，点右上「更新图库」，图会下到 `~/Pictures/PSV截图/files`
+
+---
+
+五、飞书那边要准备什么
+
+1. 建一个多维表格，三个字段：`游戏`（文本）、`时间`（日期，毫秒）、`截图`（附件）
+2. open.feishu.cn → 开发者后台 → 创建企业自建应用，记下 **App ID / App Secret**
+3. 开通 `bitable:app` 权限 → 创建版本 → 发布
+4. 多维表格右上「…」→ 添加文档应用 → 把刚建的应用加进去（否则没有写权限）
+5. 抄 4 个值：`app_id`、`app_secret`、`app_token`、`table_id`
+
+---
+
+六、常见问题
+
+- **一直失败**：多半是没装 iTLS-Enso；其次是 Wi-Fi 没连、或应用没被加进表格
+- **会不会重复**：不会，按本地台账去重
+- **小 V 关机影响吗**：不影响，图已经在云端，Mac 上点「更新图库」就补齐
+- **回滚**：卸掉 SnapSync 这个 App、删掉 `ux0:data/snapsync/` 即可

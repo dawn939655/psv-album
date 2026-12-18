@@ -1,0 +1,3 @@
+downloads/*.vpk -text
+downloads/*.zip -text
+.DS_Store

@@ -1,0 +1,13 @@
+# 放到 PSV 的 ux0:data/snapsync/config.ini
+enabled=1
+poll_seconds=3
+upload_existing=0
+max_kb=4096
+watch=ux0:picture/SCREENSHOT
+mode=bitable
+
+# 下面四个值换成你自己的（飞书开发者后台 + 多维表格地址里拿）
+app_id=
+app_secret=
+bitable_app=
+bitable_table=
